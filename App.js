@@ -1,10 +1,11 @@
 import { NavigationContainer } from '@react-navigation/native';
 import { createBottomTabNavigator } from '@react-navigation/bottom-tabs';
-
+import { createNativeStackNavigator } from '@react-navigation/native-stack';
 import HomeScreen from './screens/HomeScreen';
 import EventsScreen from './screens/EventsScreen';
 import RegisterScreen from './screens/RegisterScreen';
 import SettingsScreen from './screens/SettingsScreen';
+import DetailsScreen from './screens/DetailsScreen';
 
 const Tab = createBottomTabNavigator();
 
@@ -19,7 +20,7 @@ export default function App() {
 
         <Tab.Screen
           name="Events"
-          component={EventsScreen}
+          component={EventsStack}
         />
 
         <Tab.Screen
@@ -32,6 +33,24 @@ export default function App() {
           component={SettingsScreen}
         />
       </Tab.Navigator>
+      const Stack = createNativeStackNavigator();
+
     </NavigationContainer>
+  );
+}
+function EventsStack() {
+  return (
+    <Stack.Navigator>
+      <Stack.Screen
+        name="EventsList"
+        component={EventsScreen}
+        options={{ title: 'Events' }}
+      />
+
+      <Stack.Screen
+        name="Details"
+        component={DetailsScreen}
+      />
+    </Stack.Navigator>
   );
 }

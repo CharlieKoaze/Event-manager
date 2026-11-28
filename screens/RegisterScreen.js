@@ -1,9 +1,82 @@
-import { View, Text } from 'react-native';
+import { useState } from 'react';
+import { ScrollView, StyleSheet } from 'react-native';
+import { Text, TextInput, Button, Card } from 'react-native-paper';
 
 export default function RegisterScreen() {
+  const [name, setName] = useState('');
+  const [email, setEmail] = useState('');
+  const [phone, setPhone] = useState('');
+
   return (
-    <View>
-      <Text>Register Event</Text>
-    </View>
+    <ScrollView style={styles.container}>
+      <Text
+        variant="headlineMedium"
+        style={styles.heading}
+      >
+        Event Registration
+      </Text>
+
+      <Card style={styles.card}>
+        <Card.Content>
+
+          <TextInput
+            label="Full Name"
+            value={name}
+            onChangeText={setName}
+            mode="outlined"
+            style={styles.input}
+          />
+
+          <TextInput
+            label="Email Address"
+            value={email}
+            onChangeText={setEmail}
+            mode="outlined"
+            keyboardType="email-address"
+            style={styles.input}
+          />
+
+          <TextInput
+            label="Phone Number"
+            value={phone}
+            onChangeText={setPhone}
+            mode="outlined"
+            keyboardType="phone-pad"
+            style={styles.input}
+          />
+
+          <Button
+            mode="contained"
+            style={styles.button}
+          >
+            Register
+          </Button>
+
+        </Card.Content>
+      </Card>
+    </ScrollView>
   );
 }
+
+const styles = StyleSheet.create({
+  container: {
+    flex: 1,
+    padding: 15,
+  },
+
+  heading: {
+    marginBottom: 20,
+  },
+
+  card: {
+    padding: 10,
+  },
+
+  input: {
+    marginBottom: 15,
+  },
+
+  button: {
+    marginTop: 10,
+  },
+});
