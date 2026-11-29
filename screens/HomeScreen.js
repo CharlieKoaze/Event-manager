@@ -1,17 +1,23 @@
+import { useState } from 'react';
 import { ScrollView, StyleSheet } from 'react-native';
 import { Card, Text, Button } from 'react-native-paper';
 import { TextInput } from 'react-native-paper';
 import  events from '../data/events.json'; //mock data for part1
 
 export default function HomeScreen() {
+  const [searchText, setSearchText] = useState('');
+  const filteredEvents = events
+        .slice(0, 2).filter(event => event.title.toLowerCase()
+        .includes(searchText.toLowerCase()));
   return (
     <ScrollView style={styles.container}>
         <Text variant="headlineMedium">
         Elevate Horizon Connect
       </Text>
-      <TextInput label="Search Events" mode="outlined" style={{ marginBottom: 15 }}/>
+      <TextInput label="Search Events" mode="outlined" value={searchText}
+                onChangeText={setSearchText} style={{ marginBottom: 15 }} />
       <Text variant="headlineMedium" style={styles.heading}>Today's Events</Text>
-      {events.slice(0, 2).map((event) => (
+      {filteredEvents.map((event) => (
         <Card
             key={event.id}
             style={styles.card}>
@@ -26,6 +32,7 @@ export default function HomeScreen() {
             </Card.Actions>
         </Card>
         ))}
+      {filteredEvents.length === 0 && (<Text>No events found.</Text>)}  
     </ScrollView>
   );
 }
