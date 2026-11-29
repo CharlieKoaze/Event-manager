@@ -17,6 +17,11 @@ export default function EventsScreen({ navigation }) {
     if (error) {return (<ScrollView style={styles.container}>
           <Text variant="headlineSmall">Unable to load events.</Text>
           <Text>Please try again later.</Text></ScrollView>);
+          <Button mode="contained" onPress={() => 
+            {setError(false);setLoading(true); }}
+>
+  Retry
+</Button>
     }
   return (
     <ScrollView style={styles.container}>

@@ -1,17 +1,35 @@
-import { useState } from 'react';
+import { useState, useEffect } from 'react';
 import { ScrollView, StyleSheet } from 'react-native';
-import {
-  Card,
-  RadioButton,
-  Switch,
-  Text,
-  Button,
-} from 'react-native-paper';
+import {Card,RadioButton,Switch,Text,Button,} from 'react-native-paper';
+import AsyncStorage from '@react-native-async-storage/async-storage';
 
 export default function SettingsScreen() {
   const [textSize, setTextSize] = useState('medium');
   const [darkMode, setDarkMode] = useState(true);
   const [soundEnabled, setSoundEnabled] = useState(true);
+  //useEffect(() => {saveSettings();}, [textSize, darkMode, soundEnabled]);
+  const saveSettings = async () => {
+  try {
+    const settings = {textSize,darkMode,soundEnabled,};
+    await AsyncStorage.setItem('appSettings',JSON.stringify(settings));
+     console.log('Saved:', settings);//test
+  } catch (error) {console.log(error);
+  }
+};
+useEffect(() => {loadSettings();}, []);
+const loadSettings = async () => {
+  try {
+    const storedSettings = await AsyncStorage.getItem('appSettings');
+    console.log('Stored:', storedSettings);//test
+    if (storedSettings) {const settings = JSON.parse(storedSettings);
+      setTextSize(settings.textSize);
+      setDarkMode(settings.darkMode);
+      setSoundEnabled(settings.soundEnabled);
+    }
+  } catch (error) {
+    console.log(error);
+  }
+};
 
   return (
     <ScrollView style={styles.container}>
@@ -103,12 +121,8 @@ export default function SettingsScreen() {
         </Card.Content>
       </Card>
 
-      <Button
-        mode="contained"
-        style={styles.button}
-      >
-        Save Settings
-      </Button>
+      <Button mode="contained" style={styles.button} onPress={saveSettings} >
+        Save Settings </Button>
 
     </ScrollView>
   );
