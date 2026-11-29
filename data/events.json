@@ -1,0 +1,42 @@
+[
+  {
+    "id": 1,
+    "title": "Yoga Class",
+    "date": "10 Dec 2026",
+    "time": "10:00 AM",
+    "location": "Community Hall",
+    "description": "Beginner-friendly yoga session"
+  },
+  {
+    "id": 2,
+    "title": "Walking Club",
+    "date": "12 Dec 2026",
+    "time": "2:00 PM",
+    "location": "City Park",
+    "description": "Community walking group"
+  },
+  {
+    "id": 3,
+    "title": "Trivia Night",
+    "date": "15 Dec 2026",
+    "time": "7:00 PM",
+    "location": "Library Hall",
+    "description": "Fun community trivia evening"
+  },
+  {
+    "id": 4,
+    "title": "Movie Screening",
+    "date": "18 Dec 2026",
+    "time": "6:30 PM",
+    "location": "Community Centre",
+    "description": "Family-friendly movie night"
+  },
+  {
+    "id": 5,
+    "title": "Live Music Event",
+    "date": "20 Dec 2026",
+    "time": "8:00 PM",
+    "location": "Town Square",
+    "description": "Live music with local artists"
+  }
+]

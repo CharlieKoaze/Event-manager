@@ -1,90 +1,31 @@
 import { ScrollView, StyleSheet } from 'react-native';
 import { Card, Text, Button } from 'react-native-paper';
+import { TextInput } from 'react-native-paper';
+import  events from '../data/events.json'; //mock data for part1
 
 export default function EventsScreen({ navigation }) {
   return (
+    
     <ScrollView style={styles.container}>
-      <Text
-        variant="headlineMedium"
-        style={styles.heading}
-      >
-        All Events
-      </Text>
-
-      <Card style={styles.card}>
-        <Card.Content>
-          <Text variant="titleMedium">
-            Yoga Class
-          </Text>
-          <Text>10 Dec 2026</Text>
-          <Text>Community Hall</Text>
-        </Card.Content>
-
-        <Card.Actions>
-          <Button onPress={() => navigation.navigate('Details')}>
-          Details</Button>
-        </Card.Actions>
-      </Card>
-
-      <Card style={styles.card}>
-        <Card.Content>
-          <Text variant="titleMedium">
-            Walking Club
-          </Text>
-          <Text>12 Dec 2026</Text>
-          <Text>City Park</Text>
-        </Card.Content>
-
-        <Card.Actions>
-          <Button onPress={() => navigation.navigate('Details')}>
-          Details</Button>
-        </Card.Actions>
-      </Card>
-
-      <Card style={styles.card}>
-        <Card.Content>
-          <Text variant="titleMedium">
-            Trivia Night
-          </Text>
-          <Text>15 Dec 2026</Text>
-          <Text>Library Hall</Text>
-        </Card.Content>
-
-        <Card.Actions>
-          <Button onPress={() => navigation.navigate('Details')}>
-          Details</Button>
-        </Card.Actions>
-      </Card>
-
-      <Card style={styles.card}>
-        <Card.Content>
-          <Text variant="titleMedium">
-            Movie Screening
-          </Text>
-          <Text>18 Dec 2026</Text>
-          <Text>Community Centre</Text>
-        </Card.Content>
-
-        <Card.Actions>
-         <Button onPress={() => navigation.navigate('Details')}>
-          Details</Button>
-        </Card.Actions>
-      </Card>
-
-      <Card style={styles.card}>
-        <Card.Content>
-          <Text variant="titleMedium">
-            Live Music Event
-          </Text>
-          <Text>20 Dec 2026</Text>
-          <Text>Town Square</Text>
-        </Card.Content>
-
-        <Card.Actions>
-          <Button onPress={() => navigation.navigate('Details')}>
-          Details</Button>
-        </Card.Actions>
-      </Card>
+        <TextInput label="Search Events" mode="outlined" style={{ marginBottom: 15 }}
+/>
+      <Text variant="headlineMedium" style={styles.heading}>All Events</Text>
+      {events.map((event) => (
+        <Card
+            key={event.id}
+            style={styles.card}>
+            <Card.Content>
+                <Text variant="titleMedium">{event.title}</Text>
+                <Text>{event.date}</Text>
+                <Text>{event.location}</Text>
+            </Card.Content>
+            <Card.Actions>
+                <Button style={styles.Button} onPress={() => navigation.navigate('Details',{ event })}>
+                    Details
+                </Button>
+            </Card.Actions>
+        </Card>
+        ))}
     </ScrollView>
   );
 }

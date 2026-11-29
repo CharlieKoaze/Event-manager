@@ -1,7 +1,15 @@
 import { ScrollView, StyleSheet } from 'react-native';
 import { Card, Text, Button } from 'react-native-paper';
 
-export default function DetailsScreen({ navigation }) {
+export default function DetailsScreen({  route,navigation }) {
+  const event = route?.params?.event;
+  if (!event) {
+    return (
+      <ScrollView style={styles.container}>
+        <Text>No event selected.</Text>
+      </ScrollView>
+    );
+  }
   return (
     <ScrollView style={styles.container}>
       <Text
@@ -15,25 +23,24 @@ export default function DetailsScreen({ navigation }) {
         <Card.Content>
 
           <Text variant="titleLarge">
-            Yoga Class
+             {event.title}
           </Text>
 
           <Text>
-            Date: 10 Dec 2026
+            Date: {event.date}
+
           </Text>
 
           <Text>
-            Time: 10:00 AM
+            Time: {event.time}
           </Text>
 
           <Text>
-            Location: Community Hall
+            Location:{event.location}
           </Text>
 
           <Text style={styles.description}>
-            Beginner-friendly yoga session
-            focused on fitness, relaxation
-            and community participation.
+             {event.description}
           </Text>
 
         </Card.Content>
@@ -41,10 +48,7 @@ export default function DetailsScreen({ navigation }) {
         <Card.Actions>
           <Button
             mode="contained"
-            onPress={() =>
-              navigation.navigate('Register')
-            }
-          >
+            onPress={() => navigation.getParent()?.navigate('📝 Register')}>
             Register Now
           </Button>
         </Card.Actions>
@@ -55,16 +59,7 @@ export default function DetailsScreen({ navigation }) {
 }
 
 const styles = StyleSheet.create({
-  container: {
-    flex: 1,
-    padding: 15,
-  },
-
-  heading: {
-    marginBottom: 20,
-  },
-
-  description: {
-    marginTop: 15,
-  },
+  container: {flex: 1, padding: 15,},
+  heading: {marginBottom: 20,},
+  description: {marginTop: 15,},
 });
