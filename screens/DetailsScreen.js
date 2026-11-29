@@ -48,7 +48,7 @@ export default function DetailsScreen({  route,navigation }) {
         <Card.Actions>
           <Button
             mode="contained"
-            onPress={() => navigation.getParent()?.navigate('📝 Register')}>
+            onPress={() => navigation.getParent()?.navigate('Register')}>
             Register Now
           </Button>
         </Card.Actions>

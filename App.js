@@ -6,7 +6,7 @@ import EventsScreen from './screens/EventsScreen';
 import RegisterScreen from './screens/RegisterScreen';
 import SettingsScreen from './screens/SettingsScreen';
 import DetailsScreen from './screens/DetailsScreen';
-//import Ionicons from '@expo/vector-icons/Ionicons';
+import Ionicons from '@expo/vector-icons/Ionicons';
 
 const Tab = createBottomTabNavigator();
 const Stack = createNativeStackNavigator();
@@ -16,24 +16,43 @@ export default function App() {
     <NavigationContainer>
       <Tab.Navigator>
         <Tab.Screen
-          name="🏠 Home"
+          name="Home"
           component={HomeScreen}
-          //options={{ title: '🏠 Home' }}
+          options={{ tabBarIcon: ({ color, size }) =>
+             (<Ionicons name="home"
+                        size={size}
+                        color={color}/>
+          ), }}
         />
 
         <Tab.Screen
-          name="📅 Events"
+          name="Events"
           component={EventsStack}
+          options={{ tabBarIcon: ({ color, size }) =>
+             (<Ionicons name="calendar"
+                        size={size}
+                        color={color}/>
+          ), }}
         />
 
         <Tab.Screen
-          name="📝 Register"
+          name="Register"
           component={RegisterScreen}
+          options={{ tabBarIcon: ({ color, size }) =>
+             (<Ionicons name="person-add"
+                        size={size}
+                        color={color}/>
+          ), }}
         />
 
         <Tab.Screen
-          name="⚙️ Settings"
+          name="Settings"
           component={SettingsScreen}
+          options={{ tabBarIcon: ({ color, size }) =>
+             (<Ionicons name="settings"
+                        size={size}
+                        color={color}/>
+          ), }}
         />
       </Tab.Navigator>
       
