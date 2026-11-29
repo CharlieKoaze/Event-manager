@@ -1,14 +1,24 @@
-import { useState } from 'react';
+import { useState, useEffect } from 'react';
 import { ScrollView, StyleSheet } from 'react-native';
-import { Card, Text, Button, TextInput } from 'react-native-paper';
+import { Card, Text, Button, TextInput, ActivityIndicator } from 'react-native-paper';
 import  events from '../data/events.json'; //mock data for part1
 
 export default function EventsScreen({ navigation }) {
     const [searchText, setSearchText] = useState('');
     const filteredEvents = events.filter(event =>
-      event.title.toLowerCase().includes(searchText.toLowerCase()));
+        event.title.toLowerCase().includes(searchText.toLowerCase()));
+    const [loading, setLoading] = useState(true);
+    const [error, setError] = useState(false);
+    useEffect(() => {const timer = setTimeout(() => {setLoading(false);}, 2000);
+       return () => clearTimeout(timer); }, []);
+    if (loading) {return (<ScrollView style={styles.container}>
+          <ActivityIndicator animating={true} size="large" />
+          <Text variant="headlineSmall">Loading Events...</Text></ScrollView>);}
+    if (error) {return (<ScrollView style={styles.container}>
+          <Text variant="headlineSmall">Unable to load events.</Text>
+          <Text>Please try again later.</Text></ScrollView>);
+    }
   return (
-    
     <ScrollView style={styles.container}>
         <TextInput label="Search Events" mode="outlined" value={searchText}
             onChangeText={setSearchText} style={styles.searchBox} />

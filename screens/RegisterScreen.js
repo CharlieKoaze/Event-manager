@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { ScrollView, StyleSheet } from 'react-native';
+import { Alert, ScrollView, StyleSheet } from 'react-native';
 import { Text, TextInput, Button, Card } from 'react-native-paper';
 
 export default function RegisterScreen() {
@@ -48,6 +48,8 @@ export default function RegisterScreen() {
           <Button
             mode="contained"
             style={styles.button}
+            onPress={() => Alert.alert( 'Registration Successful',
+                                  'You are booked for this event.')}
           >
             Register
           </Button>
