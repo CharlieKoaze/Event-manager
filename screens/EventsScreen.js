@@ -1,9 +1,10 @@
 import { useState, useEffect } from 'react';
-import { ScrollView, StyleSheet } from 'react-native';
+import { ScrollView, StyleSheet,View } from 'react-native';
 import { Card, Text, Button, TextInput, ActivityIndicator } from 'react-native-paper';
 import  events from '../data/events.json'; //mock data for part1
 
 export default function EventsScreen({ navigation }) {
+    const categories = ['All','Fitness','Social','Music','Community','Education','Arts & Crafts'];
     const [searchText, setSearchText] = useState('');
     const [selectedCategory, setSelectedCategory] = useState('All');
     const filteredEvents = events.filter(event =>
@@ -29,29 +30,36 @@ export default function EventsScreen({ navigation }) {
     <ScrollView style={styles.container}>
         <TextInput label="Search Events" mode="outlined" value={searchText}
             onChangeText={setSearchText} style={styles.searchBox} />
-        <Button mode="outlined" onPress={() => setSelectedCategory('All')}>All</Button>
-        <Button mode="outlined" onPress={() => setSelectedCategory('Fitness')}>Fitness</Button>
-        <Button mode="outlined" onPress={() => setSelectedCategory('Social')}>Social</Button>
-
-      <Text variant="headlineMedium" style={styles.heading}>All Events</Text>
-      {filteredEvents.map((event) => (
-        <Card
-            key={event.id}
-            style={styles.card}>
-            <Card.Content>
-                <Text variant="titleMedium">{event.title}</Text>
-                <Text>{event.date}</Text>
-                <Text>{event.startTime} - {event.endTime}</Text>
-                <Text>{event.location}</Text>
-                <Text>Category: {event.category}</Text>
-                <Text>Spots Left: {event.spotsRemaining}</Text>
-            </Card.Content>
-            <Card.Actions>
-                <Button style={styles.Button} onPress={() => navigation.navigate('Details',{ event })}>
-                    Details
+        <View style={styles.filterContainer}>
+            {categories.map((category) => (
+                <Button key={category} mode={selectedCategory 
+                           === category ? 'contained' : 'outlined'}
+                        compact={true} style={styles.filterButton}
+                        onPress={() => setSelectedCategory(category)}>{category}
                 </Button>
-            </Card.Actions>
-        </Card>
+            ))}
+        </View>
+        <Text variant="headlineMedium" style={styles.heading}>
+          {selectedCategory === 'All' ? 'All Events' : `${selectedCategory} Events`}
+        </Text>
+        {filteredEvents.map((event) => (
+          <Card
+              key={event.id}
+              style={styles.card}>
+              <Card.Content>
+                  <Text variant="titleMedium">{event.title}</Text>
+                  <Text>{event.date}</Text>
+                  <Text>{event.startTime} - {event.endTime}</Text>
+                  <Text>{event.location}</Text>
+                  <Text>Category: {event.category}</Text>
+                  <Text>Spots Left: {event.spotsRemaining}</Text>
+              </Card.Content>
+              <Card.Actions>
+                  <Button style={styles.Button} onPress={() => navigation.navigate('Details',{ event })}>
+                      Details
+                  </Button>
+              </Card.Actions>
+          </Card>
         ))}
       {filteredEvents.length === 0 && (
         <Text>No events found.</Text>
@@ -62,6 +70,12 @@ export default function EventsScreen({ navigation }) {
 }
 
 const styles = StyleSheet.create({
+  filterContainer: {
+    flexDirection: 'row',
+    flexWrap: 'wrap',
+    marginBottom: 15,
+  },
+  filterButton: {margin: 4,},
   searchBox: {marginBottom: 20,},
   container: {flex: 1,padding: 15,},
   heading: {marginBottom: 20,},

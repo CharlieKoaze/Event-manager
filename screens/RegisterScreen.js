@@ -2,20 +2,20 @@ import { useState } from 'react';
 import { Alert, ScrollView, StyleSheet } from 'react-native';
 import { Text, TextInput, Button, Card } from 'react-native-paper';
 
-export default function RegisterScreen() {
+export default function RegisterScreen({ route }) {
+  const event = route?.params?.event;
   const [name, setName] = useState('');
   const [email, setEmail] = useState('');
   const [phone, setPhone] = useState('');
 
   return (
     <ScrollView style={styles.container}>
-      <Text
-        variant="headlineMedium"
-        style={styles.heading}
-      >
+      <Text variant="headlineMedium" style={styles.heading} >
         Event Registration
       </Text>
-
+      <Text variant="titleMedium" style={{ marginBottom: 20 }} >
+        Event: {event ? ` ${event.title}` : ' No Event Selected'}
+      </Text>
       <Card style={styles.card}>
         <Card.Content>
 

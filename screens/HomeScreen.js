@@ -4,7 +4,7 @@ import { Card, Text, Button } from 'react-native-paper';
 import { TextInput } from 'react-native-paper';
 import  events from '../data/events.json'; //mock data for part1
 
-export default function HomeScreen() {
+export default function HomeScreen({ navigation }) {
   const [searchText, setSearchText] = useState('');
   const filteredEvents = events
         .slice(0, 2).filter(event => event.title.toLowerCase()
@@ -19,7 +19,7 @@ export default function HomeScreen() {
       <TextInput label="Search Events" mode="outlined" value={searchText}
                 onChangeText={setSearchText} style={{ marginBottom: 15 }} />
       <Text variant="headlineMedium" style={styles.heading}>Today's Events</Text>
-       {todaysEvents.map((event) => (   // filteredEvents-->todaysEvents
+       {todaysEvents.map((event) => (   // changed filteredEvents-->todaysEvents
         <Card
             key={event.id}
             style={styles.card}>
@@ -32,7 +32,8 @@ export default function HomeScreen() {
             </Card.Content>
             <Card.Actions>
                 <Button mode="contained" buttonColor="#3CA6E5"
-                        style={styles.button}> Details </Button>
+                    style={styles.button} compact={true} 
+                    onPress={() => navigation.navigate('Events')}> View All Events </Button>
             </Card.Actions>
         </Card>
         ))}
@@ -50,6 +51,7 @@ const styles = StyleSheet.create({
 
   button: {
     marginTop: 10,
+    alignSelf: 'flex-start',
   },
   container: {
     flex: 1,

@@ -66,7 +66,7 @@ function EventsStack() {
       <Stack.Screen
         name="EventsList"
         component={EventsScreen}
-        options={{ title: 'Events' }}
+        options={{ title: 'Browse Events' }}
       />
 
       <Stack.Screen
