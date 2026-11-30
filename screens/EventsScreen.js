@@ -5,10 +5,12 @@ import  events from '../data/events.json'; //mock data for part1
 
 export default function EventsScreen({ navigation }) {
     const [searchText, setSearchText] = useState('');
+    const [selectedCategory, setSelectedCategory] = useState('All');
     const filteredEvents = events.filter(event =>
-        event.title.toLowerCase().includes(searchText.toLowerCase()));
+        event.title.toLowerCase().includes(searchText.toLowerCase())
+        && (selectedCategory === 'All' || event.category === selectedCategory) );
     const [loading, setLoading] = useState(true);
-    const [error, setError] = useState(false);
+    const [error, setError] = useState(false); // ==='false'. on error TEST==='true' 
     useEffect(() => {const timer = setTimeout(() => {setLoading(false);}, 2000);
        return () => clearTimeout(timer); }, []);
     if (loading) {return (<ScrollView style={styles.container}>
@@ -16,17 +18,21 @@ export default function EventsScreen({ navigation }) {
           <Text variant="headlineSmall">Loading Events...</Text></ScrollView>);}
     if (error) {return (<ScrollView style={styles.container}>
           <Text variant="headlineSmall">Unable to load events.</Text>
-          <Text>Please try again later.</Text></ScrollView>);
-          <Button mode="contained" onPress={() => 
-            {setError(false);setLoading(true); }}
->
-  Retry
-</Button>
-    }
+          <Text>Please try again later.</Text>
+          <Button mode="contained" onPress={() =>{
+            setError(false);
+          //  setLoading(true);
+          //  setTimeout(() => {setLoading(false);}, 2000);
+           }}> Retry</Button></ScrollView>);
+   }
   return (
     <ScrollView style={styles.container}>
         <TextInput label="Search Events" mode="outlined" value={searchText}
             onChangeText={setSearchText} style={styles.searchBox} />
+        <Button mode="outlined" onPress={() => setSelectedCategory('All')}>All</Button>
+        <Button mode="outlined" onPress={() => setSelectedCategory('Fitness')}>Fitness</Button>
+        <Button mode="outlined" onPress={() => setSelectedCategory('Social')}>Social</Button>
+
       <Text variant="headlineMedium" style={styles.heading}>All Events</Text>
       {filteredEvents.map((event) => (
         <Card
@@ -35,7 +41,10 @@ export default function EventsScreen({ navigation }) {
             <Card.Content>
                 <Text variant="titleMedium">{event.title}</Text>
                 <Text>{event.date}</Text>
+                <Text>{event.startTime} - {event.endTime}</Text>
                 <Text>{event.location}</Text>
+                <Text>Category: {event.category}</Text>
+                <Text>Spots Left: {event.spotsRemaining}</Text>
             </Card.Content>
             <Card.Actions>
                 <Button style={styles.Button} onPress={() => navigation.navigate('Details',{ event })}>

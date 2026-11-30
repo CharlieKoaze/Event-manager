@@ -8,7 +8,9 @@ export default function HomeScreen() {
   const [searchText, setSearchText] = useState('');
   const filteredEvents = events
         .slice(0, 2).filter(event => event.title.toLowerCase()
-        .includes(searchText.toLowerCase()));
+        .includes(searchText.toLowerCase()));// for mockup displays only
+  const today = new Date().toISOString().split('T')[0];
+  const todaysEvents = events.filter(event => event.date === today);
   return (
     <ScrollView style={styles.container}>
         <Text variant="headlineMedium">
@@ -17,7 +19,7 @@ export default function HomeScreen() {
       <TextInput label="Search Events" mode="outlined" value={searchText}
                 onChangeText={setSearchText} style={{ marginBottom: 15 }} />
       <Text variant="headlineMedium" style={styles.heading}>Today's Events</Text>
-      {filteredEvents.map((event) => (
+       {todaysEvents.map((event) => (   // filteredEvents-->todaysEvents
         <Card
             key={event.id}
             style={styles.card}>
@@ -25,6 +27,8 @@ export default function HomeScreen() {
                 <Text variant="titleMedium">{event.title}</Text>
                 <Text>{event.date}</Text>
                 <Text>{event.location}</Text>
+                <Text>{event.startTime} - {event.endTime}</Text>
+                <Text>Spots Left: {event.spotsRemaining}</Text>
             </Card.Content>
             <Card.Actions>
                 <Button mode="contained" buttonColor="#3CA6E5"
@@ -32,7 +36,8 @@ export default function HomeScreen() {
             </Card.Actions>
         </Card>
         ))}
-      {filteredEvents.length === 0 && (<Text>No events found.</Text>)}  
+      {todaysEvents.length === 0 && (<Text>No events found.</Text>) // filteredEvents-->todaysEvents
+      }
     </ScrollView>
   );
 }

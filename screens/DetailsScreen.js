@@ -21,28 +21,15 @@ export default function DetailsScreen({  route,navigation }) {
 
       <Card>
         <Card.Content>
-
-          <Text variant="titleLarge">
-             {event.title}
-          </Text>
-
-          <Text>
-            Date: {event.date}
-
-          </Text>
-
-          <Text>
-            Time: {event.time}
-          </Text>
-
-          <Text>
-            Location:{event.location}
-          </Text>
-
-          <Text style={styles.description}>
-             {event.description}
-          </Text>
-
+          <Text variant="titleLarge">{event.title}</Text>
+          <Text>Date: {event.date}</Text>
+          <Text>Time: {event.time}</Text>
+          <Text>Location:{event.location}</Text>
+          <Text style={styles.description}>{event.description}</Text>
+          <Text>Category: {event.category}</Text>
+          <Text>Capacity: {event.capacity}</Text>
+          <Text>Remaining Spots: {event.spotsRemaining}</Text>
+          <Text>Status:{event.isCancelled ? ' Cancelled' : ' Available'}</Text>
         </Card.Content>
 
         <Card.Actions>
