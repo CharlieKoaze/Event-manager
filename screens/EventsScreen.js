@@ -20,7 +20,7 @@ export default function EventsScreen({ navigation }) {
           <Text variant="headlineSmall">Loading Events...</Text></ScrollView>);}
     if (error) {return (<ScrollView style={styles.container}>
           <Text variant="headlineSmall">Unable to load events.</Text>
-          <Text>Please try again later.</Text>
+          <Text variant="headlineSmall" style={styles.message}>Please try again later.</Text>
           <Button mode="contained" onPress={() =>{
             setError(false);
           //  setLoading(true);
@@ -53,13 +53,22 @@ export default function EventsScreen({ navigation }) {
                   <Text>{event.startTime} - {event.endTime}</Text>
                   <Text>{event.location}</Text>
                   <Text>Category: {event.category}</Text>
-                  <Text style={{color: COLORS.gold,fontWeight: 'bold'}}>
+                  <Text style={
+                        event.spotsRemaining <= 2
+                          ? styles.lowSpots
+                          : styles.normalSpots
+                      }>
                       Spots Left: {event.spotsRemaining}</Text>
+                      {event.spotsRemaining <= 2 && (
+                          <Text style={styles.warningText}>
+                             ⚠ Only {event.spotsRemaining} spots remaining
+                          </Text>
+                        )}
               </Card.Content>
               <Card.Actions>
-                  <Button  mode="contained" buttonColor={COLORS.primary} onPress={() => navigation.navigate('Details',{ event })}>
-                      Details
-                  </Button>
+                  <Button  mode="contained" buttonColor={COLORS.primary}
+                   onPress={() => navigation.navigate('Details',{ event })}>
+                      Details </Button>
               </Card.Actions>
           </Card>
         ))}
@@ -80,6 +89,10 @@ const styles = StyleSheet.create({
   filterButton: {margin: 4,},
   searchBox: {marginBottom: 20,},
   container: {flex: 1,padding: 15,backgroundColor: COLORS.lightGrey,},
-  heading: {...TYPOGRAPHY.h1, marginBottom: 20,},
+  heading: {...TYPOGRAPHY.h1, marginBottom: 15,},
+  message: {...TYPOGRAPHY.h2, marginBottom: 30,},
   card: { backgroundColor: COLORS.white, marginBottom: 15,},
+  normalSpots: {color: COLORS.charcoal,},
+  lowSpots: {color: COLORS.warning, fontWeight: 'bold',},
+  warningText: {color: COLORS.warning, fontWeight: 'bold', marginTop: 5,},
 });

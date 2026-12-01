@@ -12,18 +12,17 @@ export default function HomeScreen({ navigation }) {
         .includes(searchText.toLowerCase()));// for mockup displays only
   const today = new Date().toISOString().split('T')[0];
   const todaysEvents = events.filter(event => event.date === today);
-  return (
+  return (  //Delete subtitle area under logo:
+            //<Text variant="bodyMedium" style={styles.subtitle}>Join Community Event</Text>
     <ScrollView style={styles.container}>
       <Image source={require('../assets/Logo.jpg')} style={styles.logo} />
-      <Text variant="headlineMedium">
-        Elevate Horizon Connect
-      </Text>
-      <Text variant="bodyMedium" style={styles.subtitle}
->
-  Community Activities and Event Management
-</Text>
-      <TextInput label="Search Events" mode="outlined" value={searchText}
-                onChangeText={setSearchText} style={{ marginBottom: 15 }} />
+      
+      <Text style={styles.companyTitle}>
+        Elevate Horizon Connect </Text>
+     
+      <Button mode="contained" buttonColor={COLORS.primary}
+              onPress={() => navigation.navigate('Events')}>
+              View All Events </Button>
       <Text variant="headlineMedium" style={styles.heading}>Today's Events</Text>
        {todaysEvents.map((event) => (   // changed filteredEvents-->todaysEvents
         <Card
@@ -39,7 +38,8 @@ export default function HomeScreen({ navigation }) {
             <Card.Actions>
                 <Button mode="contained" buttonColor={COLORS.primary}
                     style={styles.button} compact={true} 
-                    onPress={() => navigation.navigate('Events')}> View Event </Button>
+                    onPress={() => navigation.navigate('Events', {
+                      screen: 'Details', params: { event } })}> View Details </Button>
             </Card.Actions>
         </Card>
         ))}
@@ -50,22 +50,45 @@ export default function HomeScreen({ navigation }) {
 }
 
 const styles = StyleSheet.create({
-    logo: {
-    width: 200,
-    height: 70,
-    resizeMode: 'contain',
-    alignSelf: 'center',
+  logo: {
+    width: 120,
+  height: 40,
+  resizeMode: 'contain',
+  },
+  subtitle: {
+  ...TYPOGRAPHY.h2,
+  textAlign: 'Right',
+    marginLeft: 10,
+  }, 
+  companyTitle: {
+    //fontSize: 26,
+    //fontWeight: 'bold',
+    //color: COLORS.charcoal,
+    ...TYPOGRAPHY.h2,
+    marginBottom: 10,
+  },
+  header: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    justifyContent: 'center',
+    marginBottom: 15,
+  },
+   heading: {
+    ...TYPOGRAPHY.h1, //... = Spread Operator (extract TYPOGRAPHY.h1)
+    marginTop: 20,
     marginBottom: 20,
   },
-    heading: {
-    ...TYPOGRAPHY.h1,
+  subtitle: {
+  ...TYPOGRAPHY.body,
+  textAlign: 'Right',
+    marginLeft: 10,
+  }, 
+  companyTitle: {
+    fontSize: 24,
+    fontWeight: 'bold',
+    color: COLORS.charcoal,
     marginBottom: 20,
   },
-    subtitle: {
-      textAlign: 'center',
-      marginBottom: 20,
-      color: COLORS.charcoal,
-},
   button: {
     marginTop: 10,
     alignSelf: 'flex-start',
@@ -75,12 +98,10 @@ const styles = StyleSheet.create({
     padding: 20,
     backgroundColor: COLORS.lightGrey,
   },
-
   sectionTitle: {
     marginTop: 20,
     marginBottom: 10,
   },
-
   card: {
     backgroundColor: COLORS.white,
     marginBottom: 15,

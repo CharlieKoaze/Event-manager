@@ -4,6 +4,7 @@ export const COLORS = {
   lightGrey: '#F5F5F5',
   white: '#FFFFFF',
   gold: '#DDAB5E',
+  warning: '#E53935',
 };
 
 export const TYPOGRAPHY = {

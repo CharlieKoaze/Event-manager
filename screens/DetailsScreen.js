@@ -13,15 +13,7 @@ export default function DetailsScreen({  route,navigation }) {
   }
   return (
     <ScrollView style={styles.container}>
-      <Text
-        variant="headlineMedium"
-        style={{
-    ...TYPOGRAPHY.h1,
-    marginBottom: 20,
-  }}
-      >
-        Event Details
-      </Text>
+      <Text style={styles.heading}> Event Details </Text>
 
       <Card>
         <Card.Content>
@@ -51,6 +43,6 @@ export default function DetailsScreen({  route,navigation }) {
 
 const styles = StyleSheet.create({
   container: {flex: 1, padding: 15, backgroundColor: COLORS.lightGrey,},
-  heading: {...TYPOGRAPHY.h1, marginBottom: 20,},
+  heading: {...TYPOGRAPHY.h2, marginBottom: 15,},
   description: {marginTop: 15,},
 });
