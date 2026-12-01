@@ -2,6 +2,7 @@ import { useState, useEffect } from 'react';
 import { ScrollView, StyleSheet,View } from 'react-native';
 import { Card, Text, Button, TextInput, ActivityIndicator } from 'react-native-paper';
 import  events from '../data/events.json'; //mock data for part1
+import { COLORS, TYPOGRAPHY} from '../styles' // common styles
 
 export default function EventsScreen({ navigation }) {
     const categories = ['All','Fitness','Social','Music','Community','Education','Arts & Crafts'];
@@ -52,10 +53,11 @@ export default function EventsScreen({ navigation }) {
                   <Text>{event.startTime} - {event.endTime}</Text>
                   <Text>{event.location}</Text>
                   <Text>Category: {event.category}</Text>
-                  <Text>Spots Left: {event.spotsRemaining}</Text>
+                  <Text style={{color: COLORS.gold,fontWeight: 'bold'}}>
+                      Spots Left: {event.spotsRemaining}</Text>
               </Card.Content>
               <Card.Actions>
-                  <Button style={styles.Button} onPress={() => navigation.navigate('Details',{ event })}>
+                  <Button  mode="contained" buttonColor={COLORS.primary} onPress={() => navigation.navigate('Details',{ event })}>
                       Details
                   </Button>
               </Card.Actions>
@@ -77,7 +79,7 @@ const styles = StyleSheet.create({
   },
   filterButton: {margin: 4,},
   searchBox: {marginBottom: 20,},
-  container: {flex: 1,padding: 15,},
-  heading: {marginBottom: 20,},
-  card: {marginBottom: 15,},
+  container: {flex: 1,padding: 15,backgroundColor: COLORS.lightGrey,},
+  heading: {...TYPOGRAPHY.h1, marginBottom: 20,},
+  card: { backgroundColor: COLORS.white, marginBottom: 15,},
 });

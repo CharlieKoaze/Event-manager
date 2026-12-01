@@ -2,6 +2,7 @@ import { useState, useEffect } from 'react';
 import { ScrollView, StyleSheet } from 'react-native';
 import {Card,RadioButton,Switch,Text,Button,} from 'react-native-paper';
 import AsyncStorage from '@react-native-async-storage/async-storage';
+import { COLORS, TYPOGRAPHY} from '../styles' // common styles
 
 export default function SettingsScreen() {
   const [textSize, setTextSize] = useState('medium');
@@ -121,7 +122,8 @@ const loadSettings = async () => {
         </Card.Content>
       </Card>
 
-      <Button mode="contained" style={styles.button} onPress={saveSettings} >
+      <Button mode="contained" style={styles.button}
+              buttonColor={COLORS.primary} onPress={saveSettings} >
         Save Settings </Button>
 
     </ScrollView>
@@ -132,13 +134,16 @@ const styles = StyleSheet.create({
   container: {
     flex: 1,
     padding: 15,
+    backgroundColor: COLORS.lightGrey,
   },
 
   heading: {
+     ...TYPOGRAPHY.h1,
     marginBottom: 20,
   },
 
   card: {
+    backgroundColor: COLORS.white,
     marginBottom: 15,
   },
 

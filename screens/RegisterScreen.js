@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import { Alert, ScrollView, StyleSheet } from 'react-native';
 import { Text, TextInput, Button, Card } from 'react-native-paper';
+import { COLORS, TYPOGRAPHY} from '../styles' // common styles
 
 export default function RegisterScreen({ route }) {
   const event = route?.params?.event;
@@ -47,7 +48,7 @@ export default function RegisterScreen({ route }) {
 
           <Button
             mode="contained"
-            style={styles.button}
+            buttonColor={COLORS.primary}
             onPress={() => Alert.alert( 'Registration Successful',
                                   'You are booked for this event.')}
           >
@@ -64,6 +65,7 @@ const styles = StyleSheet.create({
   container: {
     flex: 1,
     padding: 15,
+  backgroundColor: COLORS.lightGrey,
   },
 
   heading: {
@@ -72,6 +74,7 @@ const styles = StyleSheet.create({
 
   card: {
     padding: 10,
+    backgroundColor: COLORS.white,
   },
 
   input: {

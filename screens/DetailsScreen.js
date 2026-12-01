@@ -1,5 +1,6 @@
 import { ScrollView, StyleSheet } from 'react-native';
 import { Card, Text, Button } from 'react-native-paper';
+import { COLORS, TYPOGRAPHY} from '../styles' // common styles
 
 export default function DetailsScreen({  route,navigation }) {
   const event = route?.params?.event;
@@ -14,7 +15,10 @@ export default function DetailsScreen({  route,navigation }) {
     <ScrollView style={styles.container}>
       <Text
         variant="headlineMedium"
-        style={styles.heading}
+        style={{
+    ...TYPOGRAPHY.h1,
+    marginBottom: 20,
+  }}
       >
         Event Details
       </Text>
@@ -34,7 +38,7 @@ export default function DetailsScreen({  route,navigation }) {
 
         <Card.Actions>
           <Button
-            mode="contained"
+            mode="contained" buttonColor={COLORS.primary}
             onPress={() => navigation.getParent()?.navigate('Register',{event})}>
             Register Now
           </Button>
@@ -46,7 +50,7 @@ export default function DetailsScreen({  route,navigation }) {
 }
 
 const styles = StyleSheet.create({
-  container: {flex: 1, padding: 15,},
-  heading: {marginBottom: 20,},
+  container: {flex: 1, padding: 15, backgroundColor: COLORS.lightGrey,},
+  heading: {...TYPOGRAPHY.h1, marginBottom: 20,},
   description: {marginTop: 15,},
 });
