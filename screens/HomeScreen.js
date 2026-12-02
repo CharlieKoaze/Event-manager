@@ -51,60 +51,13 @@ export default function HomeScreen({ navigation }) {
 }
 
 const styles = StyleSheet.create({
-  logo: {
-    width: 120,
-  height: 40,
-  resizeMode: 'contain',
-  },
-  subtitle: {
-  ...TYPOGRAPHY.h2,
-  textAlign: 'Right',
-    marginLeft: 10,
-  }, 
-  companyTitle: {
-    //fontSize: 26,
-    //fontWeight: 'bold',
-    //color: COLORS.charcoal,
-    ...TYPOGRAPHY.h2,
-    marginBottom: 10,
-  },
-  header: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    justifyContent: 'center',
-    marginBottom: 15,
-  },
-   heading: {
-    ...TYPOGRAPHY.h1, //... = Spread Operator (extract TYPOGRAPHY.h1)
-    marginTop: 20,
-    marginBottom: 20,
-  },
-  subtitle: {
-  ...TYPOGRAPHY.body,
-  textAlign: 'Right',
-    marginLeft: 10,
-  }, 
-  companyTitle: {
-    fontSize: 24,
-    fontWeight: 'bold',
-    color: COLORS.charcoal,
-    marginBottom: 20,
-  },
-  button: {
-    marginTop: 10,
-    alignSelf: 'flex-start',
-  },
-  container: {
-    flex: 1,
-    padding: 20,
-    backgroundColor: COLORS.lightGrey,
-  },
-  sectionTitle: {
-    marginTop: 20,
-    marginBottom: 10,
-  },
-  card: {
-    backgroundColor: COLORS.white,
-    marginBottom: 15,
-  },
+  heading: {...TYPOGRAPHY.h1, //... = Spread Operator (extract TYPOGRAPHY.h1)
+              marginTop: 20,marginBottom: 20,},
+  logo: {width: 120, height: 40, resizeMode: 'contain', },
+  subtitle: {...TYPOGRAPHY.h2, textAlign: 'Right', marginLeft: 10, }, 
+  companyTitle: {...TYPOGRAPHY.h2,marginBottom: 10,},
+  button: { marginTop: 10, alignSelf: 'flex-start', },
+  container: { flex: 1, padding: 20, backgroundColor: COLORS.lightGrey, },
+  sectionTitle: { marginTop: 20, marginBottom: 10, },
+  card: { backgroundColor: COLORS.white, marginBottom: 15,},
 });

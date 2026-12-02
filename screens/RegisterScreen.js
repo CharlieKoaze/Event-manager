@@ -62,26 +62,9 @@ export default function RegisterScreen({ route }) {
 }
 
 const styles = StyleSheet.create({
-  container: {
-    flex: 1,
-    padding: 15,
-  backgroundColor: COLORS.lightGrey,
-  },
-
-  heading: {
-    marginBottom: 20,
-  },
-
-  card: {
-    padding: 10,
-    backgroundColor: COLORS.white,
-  },
-
-  input: {
-    marginBottom: 15,
-  },
-
-  button: {
-    marginTop: 10,
-  },
+  container: { flex: 1, padding: 15, backgroundColor: COLORS.lightGrey, },
+  heading: { marginBottom: 20, },
+  card: { padding: 10, backgroundColor: COLORS.white, },
+  input: { marginBottom: 15, },
+  button: { marginTop: 10, },
 });

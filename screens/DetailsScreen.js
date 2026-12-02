@@ -55,5 +55,6 @@ export default function DetailsScreen({  route,navigation }) {
 const styles = StyleSheet.create({
   container: {flex: 1, padding: 15, backgroundColor: COLORS.lightGrey,},
   heading: {...TYPOGRAPHY.h2, marginBottom: 15,},
+  message: {...TYPOGRAPHY.h2, marginBottom: 30,},
   description: {marginTop: 15,},
 });

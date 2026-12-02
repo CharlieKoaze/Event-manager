@@ -26,7 +26,7 @@ export const TYPOGRAPHY = {
   },
 
   caption: {
-    fontSize: 13,
-    color: '#424754',
+    fontSize: 18,
+    color: '#3CA6E5',
   },
 };
