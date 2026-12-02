@@ -4,6 +4,7 @@ import { COLORS, TYPOGRAPHY} from '../styles' // common styles
 
 export default function DetailsScreen({  route,navigation }) {
   const event = route?.params?.event;
+  //console.log('Showing:', event.title); for test
   if (!event) {
     return (
       <ScrollView style={styles.container}>
@@ -37,6 +38,16 @@ export default function DetailsScreen({  route,navigation }) {
         </Card.Actions>
 
       </Card>
+
+        <Button style={styles.description}
+          mode="contained" buttonColor={COLORS.primary}
+          onPress={() =>
+            navigation.navigate('EventsList')
+          }
+        >
+          Back to Events list
+        </Button>
+
     </ScrollView>
   );
 }

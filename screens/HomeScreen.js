@@ -21,7 +21,8 @@ export default function HomeScreen({ navigation }) {
         Elevate Horizon Connect </Text>
      
       <Button mode="contained" buttonColor={COLORS.primary}
-              onPress={() => navigation.navigate('Events')}>
+              onPress={() => navigation.navigate('Events', {
+              screen: 'EventsList', })}>
               View All Events </Button>
       <Text variant="headlineMedium" style={styles.heading}>Today's Events</Text>
        {todaysEvents.map((event) => (   // changed filteredEvents-->todaysEvents

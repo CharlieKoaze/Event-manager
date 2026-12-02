@@ -13,7 +13,7 @@ export default function SettingsScreen() {
   try {
     const settings = {textSize,darkMode,soundEnabled,};
     await AsyncStorage.setItem('appSettings',JSON.stringify(settings));
-     console.log('Saved:', settings);//test
+    // console.log('Saved:', settings);//test
   } catch (error) {console.log(error);
   }
 };
@@ -21,23 +21,20 @@ useEffect(() => {loadSettings();}, []);
 const loadSettings = async () => {
   try {
     const storedSettings = await AsyncStorage.getItem('appSettings');
-    console.log('Stored:', storedSettings);//test
+    // console.log('Stored:', storedSettings);//test
     if (storedSettings) {const settings = JSON.parse(storedSettings);
       setTextSize(settings.textSize);
       setDarkMode(settings.darkMode);
       setSoundEnabled(settings.soundEnabled);
     }
-  } catch (error) {
-    console.log(error);
-  }
+  } catch (error) {console.log(error); }
 };
 
   return (
     <ScrollView style={styles.container}>
       <Text
         variant="headlineMedium"
-        style={styles.heading}
-      >
+        style={styles.heading} >
         Settings
       </Text>
 
@@ -46,29 +43,24 @@ const loadSettings = async () => {
 
           <Text
             variant="titleMedium"
-            style={styles.sectionTitle}
-          >
+            style={styles.sectionTitle}>
             Text Size
           </Text>
 
           <RadioButton.Group
             onValueChange={value => setTextSize(value)}
-            value={textSize}
-          >
+            value={textSize}>
             <RadioButton.Item
               label="Small"
-              value="small"
-            />
+              value="small" />
 
             <RadioButton.Item
               label="Medium"
-              value="medium"
-            />
+              value="medium"/>
 
             <RadioButton.Item
               label="Large"
-              value="large"
-            />
+              value="large" />
           </RadioButton.Group>
 
         </Card.Content>
@@ -79,17 +71,13 @@ const loadSettings = async () => {
 
           <Text
             variant="titleMedium"
-            style={styles.sectionTitle}
-          >
+            style={styles.sectionTitle} >
             Theme
           </Text>
 
           <Switch
             value={darkMode}
-            onValueChange={() =>
-              setDarkMode(!darkMode)
-            }
-          />
+            onValueChange={() => setDarkMode(!darkMode) } />
 
           <Text>
             {darkMode ? 'Dark Mode' : 'Light Mode'}
@@ -100,21 +88,15 @@ const loadSettings = async () => {
 
       <Card style={styles.card}>
         <Card.Content>
-
           <Text
             variant="titleMedium"
-            style={styles.sectionTitle}
-          >
+            style={styles.sectionTitle} >
             Sound
           </Text>
 
           <Switch
             value={soundEnabled}
-            onValueChange={() =>
-              setSoundEnabled(!soundEnabled)
-            }
-          />
-
+            onValueChange={() => setSoundEnabled(!soundEnabled) } />
           <Text>
             {soundEnabled ? 'Enabled' : 'Disabled'}
           </Text>
@@ -125,7 +107,6 @@ const loadSettings = async () => {
       <Button mode="contained" style={styles.button}
               buttonColor={COLORS.primary} onPress={saveSettings} >
         Save Settings </Button>
-
     </ScrollView>
   );
 }

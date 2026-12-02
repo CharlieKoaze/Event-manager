@@ -33,6 +33,14 @@ export default function App() {
                         size={size}
                         color={color}/>
           ), }}
+          listeners={({ navigation }) => ({
+            tabPress: () => {
+              navigation.navigate('Events', {
+                screen: 'EventsList',
+          });
+    },
+  })}
+
         />
 
         <Tab.Screen

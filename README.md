@@ -1,6 +1,7 @@
-# Event-manager
+# Eventmanager
 
 **App name:** Event Manager 
+
 **Author:** Charlie Koaze
 
 ## Purpose
@@ -19,8 +20,6 @@ Managing Counsil Events by Elevate Horizon Connect
 1. Fetch and display event listings (including Today’s Events)
 2. Search/filter events
 3. Register for events
-4. Adapt layout for mobile portrait and tablet landscape.
-5. Simulate offline capability by storing the latest fetched mock data locally.
 
 ## Technologies Used
 
